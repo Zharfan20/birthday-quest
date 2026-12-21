@@ -210,11 +210,17 @@ footer {
 </section>
 
 <section class="panel hidden" id="secret">
-  <h2>Misi 4 — Kode rahasia 🔐</h2>
-  <p>Masukkan kode rahasia untuk membuka kejutan terakhir.</p>
+  <h2>Misi 4 — Kode Rahasia 🔐</h2>
+  <p>Masukkan tanggal lahirmu untuk membuka kejutan terakhir.</p>
   <div class="center">
-    <input id="code" placeholder="Masukkan kode rahasia">
-    <button class="btn" onclick="checkCode()">Buka</button>
+    <input
+      id="code"
+      type="text"
+      inputmode="numeric"
+      maxlength="8"
+      placeholder="DDMMYYYY"
+    >
+    <button class="btn" onclick="checkCode()">Buka 💜</button>
   </div>
   <p id="codeMsg"></p>
 </section>
@@ -530,13 +536,15 @@ function makeCards() {
 /* SECRET CODE */
 
 function checkCode() {
-  if(document.getElementById('code').value.trim()==='21122011') {
+  const code=document.getElementById('code').value.trim();
+
+  if(code==='21122011') {
     document.getElementById('secret').classList.add('hidden');
     document.getElementById('final').classList.remove('hidden');
     document.getElementById('codeMsg').textContent='';
   } else {
     document.getElementById('codeMsg').textContent=
-      'Kode belum tepat, coba lagi ya!';
+      'Tanggalnya belum tepat, coba lagi ya! 💜';
   }
 }
 
